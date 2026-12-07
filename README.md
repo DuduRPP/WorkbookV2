@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-Run `npm run lint`, `npm run check`, and `npm run build` before submitting changes. The app uses Astro, React, strict TypeScript, and Oxlint.
+Run `npm run lint`, `npm run check`, and `npm run build` before submitting changes. The app uses Astro, React, strict TypeScript, Oxlint, Tailwind CSS, and shadcn/ui.
 
 ## How a feature moves
 
