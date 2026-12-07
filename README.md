@@ -34,6 +34,18 @@ cd my-app
 
 For an existing project, bring in Shamu’s workflow files in a pull request and incorporate the relevant guidance into your existing `AGENTS.md`.
 
+
+### Run WorkbookV2 locally
+
+From the repository root, run these commands with Node.js 26 and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run lint`, `npm run check`, and `npm run build` before submitting changes. The app uses Astro, React, strict TypeScript, and Oxlint.
+
 ## How a feature moves
 
 1. **Settle requirements.** The coordinator uses short question rounds to explore the app, user journeys, and failure cases before opening or reusing issues. For UI work, put reference images in `inspirations/` at the repo root or in the affected package. The interview asks which traits should guide the feature.

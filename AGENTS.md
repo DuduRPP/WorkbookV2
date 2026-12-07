@@ -50,3 +50,5 @@ Use [Orca launch arguments](docs/orca.md#select-an-agent-for-the-stage) for work
 Run the project’s relevant checks. Use the [CI guide](docs/ci.md) to add missing checks to the existing pipeline or establish one. Require successful checks and independent review of the proposed commit before marking a PR ready.
 
 When adopting this template, record the project's install and verification commands here.
+
+WorkbookV2 uses Node.js 26 and npm. Install dependencies with `npm ci` from the repository root. Verify changes with `npm run lint`, `npm run check`, and `npm run build`.
