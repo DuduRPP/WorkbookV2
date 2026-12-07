@@ -1,0 +1,13 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import ProblemCatalog from "../../components/catalog/ProblemCatalog.tsx";
+import { loadWorkbook } from "../../lib/content/index.ts";
+import { catalogRows } from "../../lib/catalog.ts";
+export async function getStaticPaths() {
+  const workbook = await loadWorkbook();
+  return Object.entries(workbook.registries.platforms).map(([source, platform]) => ({ params: { source }, props: { source, platform, workbook } }));
+}
+const { source, platform, workbook } = Astro.props;
+const rows = catalogRows(workbook).filter((row) => row.source === source);
+---
+<StarlightPage frontmatter={{ title: platform.label }}><p>{rows.length} solved problems &middot; <a href={platform.homepage}>Visit {platform.label}</a></p><ProblemCatalog client:load rows={rows} topics={workbook.registries.topics} showFilters={false} /></StarlightPage>

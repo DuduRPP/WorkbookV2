@@ -1,68 +1,44 @@
-<p align="center">
-  <img src="docs/assets/shamu-mascot.png" width="224" alt="Shamu, a smiling navy and cream orca with teal bubbles">
-</p>
+﻿# Workbook V2
 
-<h1 align="center">Shamu</h1>
+A static, single-author record of solved programming problems and progress. Content lives in Git; the site builds with Astro, Starlight and MDX, with React islands for interactive views.
 
-<p align="center">A GitHub template for teams building features with Orca and coding agents.</p>
+![Dashboard with fixture progress data in dark mode](docs/screenshots/dashboard-dark.png)
 
-<p align="center">
-  <a href="https://github.com/DuduRPP/shamu/actions/workflows/shamu-template-checks.yml"><img src="https://github.com/DuduRPP/shamu/actions/workflows/shamu-template-checks.yml/badge.svg?branch=main&amp;event=push" alt="Shamu template checks"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-086a6f" alt="MIT license"></a>
-</p>
+[View the mobile catalog](docs/screenshots/catalog-mobile.png).
 
-<p align="center">
-  <a href="https://github.com/DuduRPP/shamu/generate"><strong>Use this template</strong></a>
-  ·
-  <a href="docs/workflow.md">Read the workflow</a>
-</p>
+- Browse problems by platform, difficulty and topic, and read solutions with keyboard-accessible tabs.
+- Organize solved problems into ordered lists and follow backlinks from each problem.
+- Review XP, streaks, cumulative solves and platform totals. Charts include data tables.
+- Content is authored manually. There are no accounts, imports, unsolved tracking or code execution.
 
-## Quick start
+## Get started
 
-Install Git, Orca, and Codex. Select **Use this template** on GitHub, or create and clone a private project with an authenticated GitHub CLI. [Orca installation](https://orca.dev/docs/install) · [Codex in Orca](https://orca.dev/docs/agents/codex) · [GitHub CLI reference](https://cli.github.com/manual/gh_repo_create)
-
-```sh
-gh repo create my-app --template DuduRPP/shamu --private --clone
-cd my-app
-```
-
-1. Add your app’s install and verification commands to [`AGENTS.md`](AGENTS.md). Keep or set up CI for your app. [App and template CI](docs/ci.md)
-2. Open the checkout in Orca and start Codex Chat at the project root.
-3. Ask for your first feature.
-
-> Develop Create Task.
-
-For an existing project, bring in Shamu’s workflow files in a pull request and incorporate the relevant guidance into your existing `AGENTS.md`.
-
-
-### Run WorkbookV2 locally
-
-From the repository root, run these commands with Node.js 26 and npm.
+Use Node.js 26 and npm from the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Run `npm run lint`, `npm run check`, and `npm run build` before submitting changes. The app uses Astro, React, strict TypeScript, Oxlint, Tailwind CSS, and shadcn/ui.
+The site is hosted under `/WorkbookV2/`. Run `npm run build` and `npm run preview` for a production preview.
 
-## How a feature moves
+## Add content
 
-1. **Settle requirements.** The coordinator uses short question rounds to explore the app, user journeys, and failure cases before opening or reusing issues. For UI work, put reference images in `inspirations/` at the repo root or in the affected package. The interview asks which traits should guide the feature.
-2. **Approve the design.** An agent prepares an architecture proposal with Mermaid diagrams mapped to planned files and symbols and a test specification in a separate Orca worktree. Approve both together in Orca before implementation starts. [Architecture template](templates/architecture.md) · [Test specification](templates/test-spec.md)
-3. **Implement and verify.** Workers start in the assigned package when the work is contained there. They work test-first and record verified commits. Codex handles coordination and review, and Antigravity is available for frontend implementation. [Worker launches](docs/orca.md#choose-the-workers-starting-folder) · [Model routing](AGENTS.md#model-routing)
-4. **Review on GitHub.** After independent review and required checks pass, Shamu updates the issue and marks the pull request ready. UI changes include one or two focused screenshots when available. You decide when to merge. [Maintainer handoff](docs/workflow.md#hand-off-for-maintainer-review)
+Start with the [authoring overview](src/content/docs/authoring/overview.mdx), then use the guides for [problems and solutions](src/content/docs/authoring/problems.mdx), [registries](src/content/docs/authoring/registries.mdx), and [lists](src/content/docs/authoring/lists.mdx). `problems/_template/` is ignored by the content loader and can be copied for a new problem. Keep the original solve date when adding solutions.
 
-## Optional frontend skills
+## Verify
 
-Ask **“Install frontend skills in `client/`”** for a monorepo package or **“Install frontend skills in the project root”** for a flat app. The pack goes into the selected folder’s `.agents/skills/`. Then ask for a feature as usual. Shamu uses the pack for design direction, polish, usability checks, and browser verification. [Frontend pack install guide](docs/install-frontend-skills.md) · [Frontend workflow](docs/frontend-workflow.md)
+```sh
+npm run lint
+npm run check
+npm test
+npm run validate
+npm run build
+npm run build:fixture
+npx playwright install chromium
+npm run test:e2e
+```
 
-## Reference
+The fixture build uses `tests/fixtures/populated-workbook/` and writes `dist-fixture/` independently of production `dist/`. The browser suite uses the fixture build. Set `WORKBOOK_CONTENT_ROOT` to another complete content root to validate or build it. See [checks and fixtures](src/content/docs/authoring/checks.mdx).
 
-- [Feature progress](docs/progress.md) covers commits, issue updates, and GitHub Projects.
-- [Orca coordination](docs/orca.md) covers worktrees, approval prompts, and supervised workers.
-- [README maintenance](.agents/skills/readme-maintenance/SKILL.md) explains how to keep your project README in sync.
-
-## License
-
-[MIT](LICENSE)
+GitHub Actions verifies changes and publishes GitHub Pages on pushes to `main` or manual dispatch. Set the repository Pages source to GitHub Actions. See [architecture](docs/architecture.md), [testing](docs/testing.md), and [design guide](docs/design-system.md) for project context.

@@ -12,7 +12,10 @@ export default defineConfig({
     description: "A record of solved coding problems.",
     customCss: ["./src/styles/global.css"],
     social: [{ icon: "github", label: "Workbook on GitHub", href: "https://github.com/DuduRPP/WorkbookV2" }],
-    sidebar: [{ label: "Authoring", items: [{ autogenerate: { directory: "authoring" } }] }],
+    sidebar: [
+      { label: "Browse", items: [{ label: "Home", link: "/" }, { label: "Problems", link: "/problems/" }, { label: "Platforms", link: "/platforms/" }, { label: "Lists", link: "/lists/" }] },
+      { label: "Authoring", items: [{ autogenerate: { directory: "authoring" } }] },
+    ],
   }), react()],
   vite: { plugins: [tailwindcss()] },
 });

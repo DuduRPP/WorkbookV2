@@ -1,0 +1,23 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { Code } from "@astrojs/starlight/components";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import SolutionTabs from "../../../components/problem/SolutionTabs.tsx";
+import { loadWorkbook } from "../../../lib/content/index.ts";
+import { withBase } from "../../../lib/paths.ts";
+export async function getStaticPaths() {
+  const workbook = await loadWorkbook();
+  return workbook.problems.map((problem) => ({ params: { source: problem.source, slug: problem.slug }, props: { problem, registries: workbook.registries } }));
+}
+const { problem, registries } = Astro.props;
+const explanation = problem.explanation ? (await (await createMarkdownProcessor()).render(problem.explanation)).code : "";
+const sourceUrl = `https://github.com/DuduRPP/WorkbookV2/tree/main/problems/${problem.id}`;
+---
+<StarlightPage frontmatter={{ title: problem.title }}>
+  <p><span class={`badge ${problem.difficulty}`}>{problem.difficulty}</span> &middot; {registries.platforms[problem.source]?.label} / {problem.sourceId} {problem.rating && `? Rating ${problem.rating}`} &middot; {problem.solvedAt} &middot; {problem.solutions.length} solutions</p>
+  <p><a href={problem.url}>Original problem</a> &middot; <a href={sourceUrl}>View source</a></p>
+  <p>Topics: {problem.topics.map((key) => registries.topics[key]?.label ?? key).join(" / ")}</p>
+  {problem.lists.length > 0 && <p>In lists: {problem.lists.map((list) => <a href={withBase(`lists/${list.slug}`)}>{list.title} </a>)}</p>}
+  {explanation && <section><h2>Approach</h2><div set:html={explanation} /></section>}
+  <section data-pagefind-ignore><h2>Solutions</h2><SolutionTabs client:load labels={problem.solutions.map((solution) => solution.label)} />{problem.solutions.map((solution, index) => <div id={`solution-panel-${index}`}><h3>{solution.label}</h3><Code code={solution.code} lang={solution.highlighter} title={solution.fileName} /></div>)}</section>
+</StarlightPage>

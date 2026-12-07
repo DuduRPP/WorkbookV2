@@ -9,3 +9,5 @@ dist/
 /inspirations/
 
 dist-fixture/
+test-results/
+playwright-report/

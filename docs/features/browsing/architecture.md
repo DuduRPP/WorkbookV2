@@ -20,7 +20,7 @@ flowchart TD
     Routes --> Cat["Island · ProblemCatalog.tsx"]
     Cat --> Filt["Logic · filterProblems"]
     Routes --> Sol["Astro · SolutionPanels.astro"]
-    Sol --> Tabs["Enhancer · solution-tabs custom element"]
+    Sol --> Tabs["Island · solution tabs"]
     Sol --> Code["Starlight · Expressive Code"]
     Shell --> Pf["Starlight · Pagefind index"]
     Sol -.->|data-pagefind-ignore| Pf
