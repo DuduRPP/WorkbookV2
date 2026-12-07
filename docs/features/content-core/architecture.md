@@ -60,7 +60,7 @@ flowchart TD
 ## Starlight, MDX, Vitest setup
 
 - Add `@astrojs/starlight`, `@astrojs/mdx`, `zod`, `yaml`, `vitest`. Peer ranges accept Astro 7.
-- `astro.config.mjs`: `site: "https://durupp.github.io"`, `base: "/WorkbookV2"`, `trailingSlash: "always"`, Starlight with title, GitHub social link to `https://github.com/DuduRPP/WorkbookV2`, `customCss: ["./src/styles/global.css"]`, nav entries for the later slices guarded to avoid dead links (Home and Authoring only in slice 1).
+- `astro.config.mjs`: `site: "https://dudurpp.github.io"`, `base: "/WorkbookV2"`, `trailingSlash: "always"`, Starlight with title, GitHub social link to `https://github.com/DuduRPP/WorkbookV2`, `customCss: ["./src/styles/global.css"]`, nav entries for the later slices guarded to avoid dead links (Home and Authoring only in slice 1).
 - Starlight's docs collection requires `src/content/docs/`. The current blank `src/pages/index.astro` is removed. A splash `src/content/docs/index.mdx` shows the placeholder home until slice 3 replaces it.
 - `package.json` scripts: `test` (`vitest run`), `validate` (`node scripts/validate-content.ts`), `build:fixture` (`WORKBOOK_CONTENT_ROOT=tests/fixtures/populated-workbook astro build` via a cross-platform script).
 - Existing Tailwind CSS and shadcn setup keep working. Tailwind's layer order must be declared so Starlight's styles do not fight utilities. Implementer follows the Starlight Tailwind guide.

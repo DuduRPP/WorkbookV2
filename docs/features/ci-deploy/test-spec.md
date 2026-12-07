@@ -11,7 +11,7 @@ Requirements: [issue #1](https://github.com/DuduRPP/WorkbookV2/issues/1), revisi
 | AC-8 | Fixture build | `npm run build:fixture` | Writes outside `dist/`. `dist/` is untouched. | Integration, local command, recorded in PR |
 | AC-8 | Draft PR on the slice branch | Push | `verify` runs and passes on GitHub. | CI evidence in PR |
 | AC-8 | A deliberate failing test on a throwaway branch | Push | `verify` fails and the deploy job does not run. Not merged. | Manual, recorded by the implementer |
-| AC-8 | After merge to `main` by the maintainer | Observe Actions | `deploy` runs and publishes `https://durupp.github.io/WorkbookV2/`. The home page loads and links work. | Manual post-merge check, reported by the maintainer |
+| AC-8 | After merge to `main` by the maintainer | Observe Actions | `deploy` runs and publishes `https://dudurpp.github.io/WorkbookV2/`. The home page loads and links work. | Manual post-merge check, reported by the maintainer |
 | AC-8 | Manual dispatch on `main` | Run workflow | Deploy runs the same path. | Manual post-merge |
 
 ## Boundaries and fixtures
