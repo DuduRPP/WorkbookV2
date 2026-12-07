@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+/[Cc][Oo][Nn][Tt][Ee][Xx][Tt].[Mm][Dd]
+/inspirations/
