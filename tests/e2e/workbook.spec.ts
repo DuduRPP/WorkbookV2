@@ -53,6 +53,20 @@ test("mobile dashboard menu provides navigation and theme selection", async ({
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
+test("mobile content sidebar provides navigation and theme selection", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/WorkbookV2/problems/");
+  await page.locator(".sl-menu-button").click();
+  const sidebar = page.locator("#starlight__sidebar");
+  await expect(sidebar.getByRole("link", { name: "Platforms" })).toBeVisible();
+  const theme = sidebar.getByRole("combobox", { name: "Select theme" });
+  await expect(theme).toBeVisible();
+  await theme.selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
 test("copy control copies the selected solution", async ({ browser }) => {
   const context = await browser.newContext({
     permissions: ["clipboard-read", "clipboard-write"],
@@ -90,6 +104,10 @@ test("list order and dashboard data", async ({ page }) => {
   await expect(
     page.getByText("Solves over time data").locator(".."),
   ).toContainText("2");
+  await page.getByText("Solves by platform data").click();
+  await expect(
+    page.getByText("Solves by platform data").locator(".."),
+  ).toContainText("leetcode");
 });
 
 test("solution panels remain readable without JavaScript", async ({
@@ -116,6 +134,10 @@ test("dashboard chart data remains available without JavaScript", async ({
   await expect(
     page.getByText("Solves over time data").locator(".."),
   ).toContainText("2");
+  await page.getByText("Solves by platform data").click();
+  await expect(
+    page.getByText("Solves by platform data").locator(".."),
+  ).toContainText("leetcode");
   await context.close();
 });
 
