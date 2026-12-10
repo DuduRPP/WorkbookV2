@@ -48,6 +48,22 @@ for (const theme of ["light", "dark"] as const) {
         path: testInfo.outputPath(`catalog-${theme}-${width}.png`),
         fullPage: true,
       });
+      for (const [route, name] of [
+        ["/WorkbookV2/problems/leetcode/two-sum/", "problem"],
+        ["/WorkbookV2/platforms/", "platforms"],
+        ["/WorkbookV2/lists/", "lists"],
+      ]) {
+        await page.goto(route);
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBeTruthy();
+        await page.screenshot({
+          path: testInfo.outputPath(`${name}-${theme}-${width}.png`),
+          fullPage: true,
+        });
+      }
     });
   }
 }

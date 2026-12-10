@@ -30,6 +30,29 @@ test("problem tabs support keyboard navigation and list backlinks", async ({
   await expect(page.locator('[role="tabpanel"]:visible')).toHaveCount(1);
 });
 
+test("rated problems show their rating with a readable separator", async ({
+  page,
+}) => {
+  await page.goto("/WorkbookV2/problems/codeforces/watermelon/");
+  const main = page.getByRole("main");
+  await expect(main.getByText(/Rating 800/)).toBeVisible();
+  await expect(main.getByText(/\? Rating 800/)).toHaveCount(0);
+});
+
+test("mobile dashboard menu provides navigation and theme selection", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/WorkbookV2/");
+  await page.getByText("Menu", { exact: true }).click();
+  const menu = page.getByRole("navigation", { name: "Mobile workbook" });
+  await expect(menu.getByRole("link", { name: "Problems" })).toBeVisible();
+  const theme = menu.getByRole("combobox", { name: "Select theme" });
+  await expect(theme).toBeVisible();
+  await theme.selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
 test("copy control copies the selected solution", async ({ browser }) => {
   const context = await browser.newContext({
     permissions: ["clipboard-read", "clipboard-write"],
@@ -56,8 +79,17 @@ test("list order and dashboard data", async ({ page }) => {
   await expect(cards.first()).toContainText("Two Sum");
   await page.goto("/WorkbookV2/");
   await expect(page.getByText("20 XP total")).toBeVisible();
+  await expect(
+    page.getByRole("banner").getByRole("navigation", { name: "Workbook" }),
+  ).toBeVisible();
+  await expect(page.locator(".recent-row")).toHaveCount(2);
+  await expect(
+    page.getByText("Solves over time data").locator("../.."),
+  ).toHaveClass(/card/);
   await page.getByText("Solves over time data").click();
-  await expect(page.locator("details").first()).toContainText("2");
+  await expect(
+    page.getByText("Solves over time data").locator(".."),
+  ).toContainText("2");
 });
 
 test("solution panels remain readable without JavaScript", async ({
@@ -74,16 +106,27 @@ test("solution panels remain readable without JavaScript", async ({
   await context.close();
 });
 
+test("dashboard chart data remains available without JavaScript", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:4322/WorkbookV2/");
+  await page.getByText("Solves over time data").click();
+  await expect(
+    page.getByText("Solves over time data").locator(".."),
+  ).toContainText("2");
+  await context.close();
+});
+
 test("search indexes explanations but excludes solution code", async ({
   page,
 }) => {
   await page.goto("/WorkbookV2/");
   const counts = await page.evaluate(async () => {
     // Pagefind is generated during the build.
-    // @ts-expect-error The generated module does not exist in the source tree.
-    const pagefind = await import(
-      /* @vite-ignore */ "/WorkbookV2/pagefind/pagefind.js"
-    );
+    const pagefindPath = "/WorkbookV2/pagefind/pagefind.js";
+    const pagefind = await import(/* @vite-ignore */ pagefindPath);
     const title = await pagefind.search("Two Sum");
     const explanation = await pagefind.search("complement");
     const code = await pagefind.search("enumerate");

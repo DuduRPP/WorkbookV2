@@ -1,0 +1,30 @@
+---
+import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
+import { withBase } from "../lib/paths.ts";
+---
+<div class="workbook-header">
+  <SiteTitle />
+  <nav class="workbook-nav" aria-label="Workbook">
+    <a href={withBase("")}>Home</a>
+    <a href={withBase("problems")}>Problems</a>
+    <a href={withBase("platforms")}>Platforms</a>
+    <a href={withBase("lists")}>Lists</a>
+  </nav>
+  <div class="workbook-header-search"><Search /></div>
+  <div class="workbook-header-tools"><SocialIcons /><ThemeSelect /><LanguageSelect /></div>
+  <details class="workbook-mobile-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Mobile workbook">
+      <a href={withBase("")}>Home</a>
+      <a href={withBase("problems")}>Problems</a>
+      <a href={withBase("platforms")}>Platforms</a>
+      <a href={withBase("lists")}>Lists</a>
+      <a href={withBase("authoring/overview")}>Authoring</a>
+      <ThemeSelect />
+    </nav>
+  </details>
+</div>

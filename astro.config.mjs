@@ -11,6 +11,7 @@ export default defineConfig({
     title: "Workbook",
     description: "A record of solved coding problems.",
     customCss: ["./src/styles/global.css"],
+    components: { Header: "./src/components/WorkbookHeader.astro" },
     social: [{ icon: "github", label: "Workbook on GitHub", href: "https://github.com/DuduRPP/WorkbookV2" }],
     sidebar: [
       { label: "Browse", items: [{ label: "Home", link: "/" }, { label: "Problems", link: "/problems/" }, { label: "Platforms", link: "/platforms/" }, { label: "Lists", link: "/lists/" }] },
