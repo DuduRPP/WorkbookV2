@@ -54,8 +54,13 @@
 progress { width: 100%; height: 12px; accent-color: var(--wb-accent); }
 .chart { min-width: 0; }
 .filters { margin-block: 20px; }
-.filters > label { flex: 1 1 240px; }
+.filters > label { flex: 1 1 160px; min-width: 0; }
 .desktop-filters, .mobile-filter-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.desktop-filters { flex: 3 1 0; min-width: 0; flex-wrap: nowrap; }
+.desktop-filters label { flex: 1 1 0; min-width: 0; }
+.desktop-filters select { width: 100%; }
+.filters > *, .desktop-filters > * { margin-block: 0 !important; }
+.filters input, .desktop-filters select, .desktop-filters button { height: 44px; }
 .mobile-filters { display: none; }
 input, select, button { font: inherit; color: var(--wb-text); background: var(--wb-surface); border: 1px solid var(--wb-border); border-radius: 6px; padding: 10px; }
 .filters input { width: 100%; }

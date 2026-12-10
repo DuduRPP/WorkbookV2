@@ -26,7 +26,7 @@ export default function ProblemCatalog({
           value={filters.source}
           onChange={(e) => setFilters({ ...filters, source: e.target.value })}
         >
-          <option value="">All platforms</option>
+          <option value="">Platform</option>
           {sources.map(([key, label]) => (
             <option key={key} value={key}>
               {label}
@@ -42,7 +42,7 @@ export default function ProblemCatalog({
             setFilters({ ...filters, difficulty: e.target.value })
           }
         >
-          <option value="">All difficulties</option>
+          <option value="">Difficulty</option>
           {["easy", "medium", "hard"].map((key) => (
             <option key={key} value={key}>
               {key}
@@ -56,7 +56,7 @@ export default function ProblemCatalog({
           value={filters.topic}
           onChange={(e) => setFilters({ ...filters, topic: e.target.value })}
         >
-          <option value="">All topics</option>
+          <option value="">Topic</option>
           {topicKeys.map((key) => (
             <option key={key} value={key}>
               {topics[key]?.label ?? key}

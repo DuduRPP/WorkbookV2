@@ -14,6 +14,17 @@ test("catalog combines filters and restores results", async ({ page }) => {
   await expect(page.getByText("2 of 2 problems")).toBeVisible();
 });
 
+test("desktop catalog filters share the search row", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/WorkbookV2/problems/");
+  const search = await page.getByLabel("Search problems").boundingBox();
+  const platform = await page
+    .getByRole("combobox", { name: "Platform" })
+    .boundingBox();
+  if (!search || !platform) throw new Error("Catalog controls are not visible");
+  expect(Math.abs(search.y - platform.y)).toBeLessThan(4);
+});
+
 test("mobile catalog filters expand and collapse while preserving selections", async ({
   page,
 }) => {
@@ -21,14 +32,21 @@ test("mobile catalog filters expand and collapse while preserving selections", a
   await page.goto("/WorkbookV2/problems/");
   const filters = page.locator(".mobile-filters");
   await expect(filters.locator("select").first()).toBeHidden();
-  await filters.getByText("Filters", { exact: true }).click();
+  const summary = filters.getByText("Filters", { exact: true });
+  await summary.focus();
+  await page.keyboard.press("Enter");
   await filters
     .getByRole("combobox", { name: "Platform" })
     .selectOption("leetcode");
   await expect(page.getByText("1 of 2 problems")).toBeVisible();
-  await filters.getByText("Filters", { exact: true }).click();
+  await summary.focus();
+  await page.keyboard.press("Enter");
   await expect(filters.locator("select").first()).toBeHidden();
   await expect(page.getByText("1 of 2 problems")).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(filters.getByRole("combobox", { name: "Platform" })).toHaveValue(
+    "leetcode",
+  );
 });
 
 test("problem tabs support keyboard navigation and list backlinks", async ({
