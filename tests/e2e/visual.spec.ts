@@ -48,6 +48,21 @@ for (const theme of ["light", "dark"] as const) {
         path: testInfo.outputPath(`catalog-${theme}-${width}.png`),
         fullPage: true,
       });
+      if (width === 390) {
+        await page.locator(".mobile-filters summary").click();
+        await page.screenshot({
+          path: testInfo.outputPath(
+            `catalog-filters-open-${theme}-${width}.png`,
+          ),
+          fullPage: true,
+        });
+      }
+      await page.getByLabel("Search problems").fill("no matching problem");
+      await expect(page.getByText("No problems match")).toBeVisible();
+      await page.screenshot({
+        path: testInfo.outputPath(`catalog-no-match-${theme}-${width}.png`),
+        fullPage: true,
+      });
       for (const [route, name] of [
         ["/WorkbookV2/problems/leetcode/two-sum/", "problem"],
         ["/WorkbookV2/platforms/", "platforms"],

@@ -18,6 +18,57 @@ export default function ProblemCatalog({
     ...new Map(rows.map((row) => [row.source, row.platform])).entries(),
   ].sort((a, b) => a[1].localeCompare(b[1]));
   const topicKeys = [...new Set(rows.flatMap((row) => row.topics))].sort();
+  const filterControls = (
+    <>
+      <label>
+        <span className="sr-only">Platform</span>
+        <select
+          value={filters.source}
+          onChange={(e) => setFilters({ ...filters, source: e.target.value })}
+        >
+          <option value="">All platforms</option>
+          {sources.map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        <span className="sr-only">Difficulty</span>
+        <select
+          value={filters.difficulty}
+          onChange={(e) =>
+            setFilters({ ...filters, difficulty: e.target.value })
+          }
+        >
+          <option value="">All difficulties</option>
+          {["easy", "medium", "hard"].map((key) => (
+            <option key={key} value={key}>
+              {key}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        <span className="sr-only">Topic</span>
+        <select
+          value={filters.topic}
+          onChange={(e) => setFilters({ ...filters, topic: e.target.value })}
+        >
+          <option value="">All topics</option>
+          {topicKeys.map((key) => (
+            <option key={key} value={key}>
+              {topics[key]?.label ?? key}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button type="button" onClick={() => setFilters(initial)}>
+        Clear
+      </button>
+    </>
+  );
   return (
     <div className="catalog">
       {showFilters && rows.length > 0 && (
@@ -32,57 +83,11 @@ export default function ProblemCatalog({
               placeholder="Search problems"
             />
           </label>
-          <label>
-            <span className="sr-only">Platform</span>
-            <select
-              value={filters.source}
-              onChange={(e) =>
-                setFilters({ ...filters, source: e.target.value })
-              }
-            >
-              <option value="">All platforms</option>
-              {sources.map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="sr-only">Difficulty</span>
-            <select
-              value={filters.difficulty}
-              onChange={(e) =>
-                setFilters({ ...filters, difficulty: e.target.value })
-              }
-            >
-              <option value="">All difficulties</option>
-              {["easy", "medium", "hard"].map((key) => (
-                <option key={key} value={key}>
-                  {key}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="sr-only">Topic</span>
-            <select
-              value={filters.topic}
-              onChange={(e) =>
-                setFilters({ ...filters, topic: e.target.value })
-              }
-            >
-              <option value="">All topics</option>
-              {topicKeys.map((key) => (
-                <option key={key} value={key}>
-                  {topics[key]?.label ?? key}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="button" onClick={() => setFilters(initial)}>
-            Clear
-          </button>
+          <div className="desktop-filters">{filterControls}</div>
+          <details className="mobile-filters">
+            <summary>Filters</summary>
+            <div className="mobile-filter-controls">{filterControls}</div>
+          </details>
         </div>
       )}
       <p aria-live="polite">

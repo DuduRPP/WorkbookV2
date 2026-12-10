@@ -14,6 +14,23 @@ test("catalog combines filters and restores results", async ({ page }) => {
   await expect(page.getByText("2 of 2 problems")).toBeVisible();
 });
 
+test("mobile catalog filters expand and collapse while preserving selections", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/WorkbookV2/problems/");
+  const filters = page.locator(".mobile-filters");
+  await expect(filters.locator("select").first()).toBeHidden();
+  await filters.getByText("Filters", { exact: true }).click();
+  await filters
+    .getByRole("combobox", { name: "Platform" })
+    .selectOption("leetcode");
+  await expect(page.getByText("1 of 2 problems")).toBeVisible();
+  await filters.getByText("Filters", { exact: true }).click();
+  await expect(filters.locator("select").first()).toBeHidden();
+  await expect(page.getByText("1 of 2 problems")).toBeVisible();
+});
+
 test("problem tabs support keyboard navigation and list backlinks", async ({
   page,
 }) => {
