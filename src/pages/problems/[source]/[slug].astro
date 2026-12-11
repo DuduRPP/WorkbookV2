@@ -1,0 +1,40 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { Code } from "@astrojs/starlight/components";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import SolutionTabs from "../../../components/problem/SolutionTabs.tsx";
+import { loadWorkbook } from "../../../lib/content/index.ts";
+import { withBase } from "../../../lib/paths.ts";
+export async function getStaticPaths() {
+  const workbook = await loadWorkbook();
+  return workbook.problems.map((problem) => ({ params: { source: problem.source, slug: problem.slug }, props: { problem, registries: workbook.registries } }));
+}
+const { problem, registries } = Astro.props;
+const explanation = problem.explanation ? (await (await createMarkdownProcessor()).render(problem.explanation)).code : "";
+const sourceUrl = `https://github.com/DuduRPP/WorkbookV2/tree/main/problems/${problem.id}`;
+---
+<StarlightPage frontmatter={{ title: problem.title, tableOfContents: false }}>
+  <div class="problem-detail">
+    <p class="problem-meta">
+      <span>{registries.platforms[problem.source]?.label} / {problem.sourceId}</span>
+      <span class={`badge ${problem.difficulty}`}>{problem.difficulty}</span>
+      {problem.rating !== undefined && <span>Rating {problem.rating}</span>}
+      <time datetime={problem.solvedAt}>{problem.solvedAt}</time>
+      <span>{problem.solutions.length} {problem.solutions.length === 1 ? "solution" : "solutions"}</span>
+    </p>
+    <p class="problem-links"><a href={problem.url}>Original problem</a> <a href={sourceUrl}>View source</a></p>
+    {explanation && <section class="card"><h2>Approach</h2><div set:html={explanation} /></section>}
+    <section class="card problem-solutions" data-pagefind-ignore>
+      <h2>Solutions</h2>
+      <SolutionTabs client:load labels={problem.solutions.map((solution) => solution.label)} />
+      {problem.solutions.map((solution, index) => (
+        <div id={`solution-panel-${index}`} class="solution-panel">
+          <h3>{solution.label}</h3>
+          <Code code={solution.code} lang={solution.highlighter} title={solution.fileName} wrap />
+        </div>
+      ))}
+    </section>
+    <p class="problem-links">Topics: {problem.topics.map((key) => registries.topics[key]?.label ?? key).join(" / ")}</p>
+    {problem.lists.length > 0 && <p class="problem-links">In lists: {problem.lists.map((list) => <a href={withBase(`lists/${list.slug}`)}>{list.title}</a>)}</p>}
+  </div>
+</StarlightPage>

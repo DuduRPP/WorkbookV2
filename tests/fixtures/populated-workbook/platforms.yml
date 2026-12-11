@@ -1,0 +1,19 @@
+leetcode:
+  label: LeetCode
+  homepage: https://leetcode.com
+  difficulty:
+    type: labels
+
+hackerrank:
+  label: HackerRank
+  homepage: https://www.hackerrank.com
+  difficulty:
+    type: labels
+
+codeforces:
+  label: Codeforces
+  homepage: https://codeforces.com
+  difficulty:
+    type: rating
+    easyBelow: 1200
+    hardFrom: 1800

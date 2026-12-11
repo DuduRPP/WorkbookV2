@@ -1,0 +1,36 @@
+array:
+  label: Array
+hash-table:
+  label: Hash Table
+string:
+  label: String
+two-pointers:
+  label: Two Pointers
+sliding-window:
+  label: Sliding Window
+stack:
+  label: Stack
+binary-search:
+  label: Binary Search
+linked-list:
+  label: Linked List
+tree:
+  label: Tree
+trie:
+  label: Trie
+heap:
+  label: Heap / Priority Queue
+backtracking:
+  label: Backtracking
+graph:
+  label: Graph
+dynamic-programming:
+  label: Dynamic Programming
+greedy:
+  label: Greedy
+interval:
+  label: Interval
+math:
+  label: Math
+bit-manipulation:
+  label: Bit Manipulation

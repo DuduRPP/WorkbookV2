@@ -7,3 +7,7 @@ dist/
 
 /[Cc][Oo][Nn][Tt][Ee][Xx][Tt].[Mm][Dd]
 /inspirations/
+
+dist-fixture/
+test-results/
+playwright-report/
