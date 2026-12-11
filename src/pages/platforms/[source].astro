@@ -10,4 +10,4 @@ export async function getStaticPaths() {
 const { source, platform, workbook } = Astro.props;
 const rows = catalogRows(workbook).filter((row) => row.source === source);
 ---
-<StarlightPage frontmatter={{ title: platform.label }}><p>{rows.length} solved problems &middot; <a href={platform.homepage}>Visit {platform.label}</a></p><ProblemCatalog client:load rows={rows} topics={workbook.registries.topics} showFilters={false} /></StarlightPage>
+<StarlightPage frontmatter={{ title: platform.label, tableOfContents: false }}><p>{rows.length} solved problems &middot; <a href={platform.homepage}>Visit {platform.label}</a></p><ProblemCatalog client:load rows={rows} topics={workbook.registries.topics} showFilters={false} /></StarlightPage>

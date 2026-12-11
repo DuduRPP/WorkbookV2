@@ -2,17 +2,56 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import ProgressCharts from "../components/dashboard/ProgressCharts.tsx";
 import CurrentStreak from "../components/dashboard/CurrentStreak.tsx";
+import { GridPattern } from "../components/ui/grid-pattern.tsx";
 import { loadWorkbook } from "../lib/content/index.ts";
 import { computeProgress } from "../lib/progress.ts";
 import { withBase } from "../lib/paths.ts";
 const workbook = await loadWorkbook();
 const progress = computeProgress(workbook.problems, new Date());
+const platformLabels = Object.fromEntries(
+  Object.entries(workbook.registries.platforms).map(([key, platform]) => [key, platform.label]),
+);
 const recents = [...workbook.problems].sort((a, b) => b.solvedAt.localeCompare(a.solvedAt) || a.title.localeCompare(b.title)).slice(0, 5);
 ---
-<StarlightPage frontmatter={{ title: "Your progress", template: "splash" }}>
-  <p>Every solved problem counts. Keep the streak lit.</p>
-  <section class="xp-card"><div class="xp-heading"><strong>Level {progress.level}</strong><span>{progress.totalXp} XP total</span></div><progress value={progress.levelXp} max="100" aria-label={`Level ${progress.level} progress`}></progress><p>{progress.levelXp} / 100 XP &middot; {progress.xpToNextLevel} XP to level {progress.level + 1}</p></section>
-  <div class="stats"><div class="card"><span>Solved problems</span><strong>{progress.solvedCount}</strong></div><div class="card"><span>Current streak</span><strong><CurrentStreak client:load problems={workbook.problems.map(({ id, source, solvedAt }) => ({ id, source, solvedAt }))} initial={progress.currentStreak} /></strong></div><div class="card"><span>Longest streak</span><strong>{progress.longestStreak} days</strong></div><div class="card"><span>Platforms</span><strong>{Object.keys(workbook.registries.platforms).length}</strong></div></div>
-  <ProgressCharts client:visible history={progress.history} platformTotals={progress.platformTotals} />
-  <section><div class="recent-heading"><h2>Recent solves</h2>{recents.length > 0 && <a href={withBase("problems")}>View all problems</a>}</div>{recents.length ? <div class="recent-list">{recents.map((problem) => <a class="recent-row" href={withBase(`problems/${problem.id}`)}><strong>{problem.title}</strong><span>{workbook.registries.platforms[problem.source]?.label ?? problem.source}</span><span class={`badge ${problem.difficulty}`}>{problem.difficulty}</span><time datetime={problem.solvedAt}>{problem.solvedAt}</time></a>)}</div> : <div class="empty"><p>Your first solve starts here.</p><a href={withBase("authoring/problems")}>Add a problem</a></div>}</section>
+<StarlightPage frontmatter={{ title: "Training log", template: "splash" }}>
+  <div class="workbook-dashboard">
+    <div class="dashboard-overview">
+      <section class="card xp-card" aria-labelledby="experience-label">
+        <GridPattern className="xp-grid-pattern" width={16} height={16} squares={[[7, 3]]} />
+        <h2 id="experience-label" class="metric-label">Experience</h2>
+        <div class="xp-heading">
+          <strong>Level {progress.level}</strong>
+          <span>{progress.totalXp} XP <span class="sr-only">total</span></span>
+        </div>
+        <progress value={progress.levelXp} max={progress.levelXp + progress.xpToNextLevel} aria-label={`Level ${progress.level} progress`}></progress>
+        <p class="metric-note">{progress.xpToNextLevel} XP to Level {progress.level + 1}</p>
+        <a class="xp-action" href={withBase("problems")}>Browse problems</a>
+      </section>
+      <section class="card streak-card" aria-labelledby="streak-label">
+        <h2 id="streak-label" class="metric-label">Current streak</h2>
+        <strong class="streak-value"><CurrentStreak client:load problems={workbook.problems.map(({ id, source, solvedAt }) => ({ id, source, solvedAt }))} initial={progress.currentStreak} /></strong>
+        <p class="metric-note">Longest streak: {progress.longestStreak} days</p>
+        <p class="metric-note">{progress.solvedCount} solved / {Object.keys(workbook.registries.platforms).length} platforms</p>
+      </section>
+    </div>
+    <ProgressCharts client:visible history={progress.history} platformTotals={progress.platformTotals} platformLabels={platformLabels} />
+    <section class="recent-solves">
+      <div class="recent-heading">
+        <h2>Recent solves</h2>
+        {recents.length > 0 && <a href={withBase("problems")}>View all problems</a>}
+      </div>
+      {recents.length ? (
+        <div class="recent-list">
+          {recents.map((problem) => (
+            <a class="recent-row" href={withBase(`problems/${problem.id}`)}>
+              <strong>{problem.title}</strong>
+              <span class="recent-platform">{workbook.registries.platforms[problem.source]?.label ?? problem.source}</span>
+              <span class={`badge ${problem.difficulty}`}>{problem.difficulty}</span>
+              <time datetime={problem.solvedAt}>{problem.solvedAt}</time>
+            </a>
+          ))}
+        </div>
+      ) : <div class="empty"><p>Your first solve starts here.</p><a href={withBase("authoring/problems")}>Add a problem</a></div>}
+    </section>
+  </div>
 </StarlightPage>

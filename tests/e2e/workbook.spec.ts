@@ -18,11 +18,19 @@ test("desktop catalog filters share the search row", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/WorkbookV2/problems/");
   const search = await page.getByLabel("Search problems").boundingBox();
-  const platform = await page
-    .getByRole("combobox", { name: "Platform" })
-    .boundingBox();
-  if (!search || !platform) throw new Error("Catalog controls are not visible");
-  expect(Math.abs(search.y - platform.y)).toBeLessThan(4);
+  if (!search) throw new Error("Catalog search is not visible");
+  for (const control of [
+    page.getByRole("combobox", { name: "Platform" }),
+    page.getByRole("combobox", { name: "Difficulty" }),
+    page.getByRole("combobox", { name: "Topic" }),
+    page.getByRole("button", { name: "Clear", exact: true }),
+  ]) {
+    const box = await control.boundingBox();
+    if (!box) throw new Error("A catalog filter is not visible");
+    expect(Math.abs(search.y - box.y)).toBeLessThan(4);
+  }
+  const count = await page.getByText("2 of 2 problems").boundingBox();
+  expect(count?.y).toBeLessThan(search.y);
 });
 
 test("mobile catalog filters expand and collapse while preserving selections", async ({
@@ -127,7 +135,12 @@ test("list order and dashboard data", async ({ page }) => {
   await expect(cards).toHaveCount(2);
   await expect(cards.first()).toContainText("Two Sum");
   await page.goto("/WorkbookV2/");
+  await expect(page.getByRole("heading", { name: "Training log" })).toBeVisible();
   await expect(page.getByText("20 XP total")).toBeVisible();
+  const progress = page.getByRole("progressbar", { name: "Level 1 progress" });
+  await expect(progress).toHaveAttribute("value", "20");
+  await expect(progress).toHaveAttribute("max", "100");
+  await expect(page.getByRole("link", { name: "Browse problems" })).toBeVisible();
   await expect(
     page.getByRole("banner").getByRole("navigation", { name: "Workbook" }),
   ).toBeVisible();

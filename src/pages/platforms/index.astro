@@ -5,4 +5,14 @@ import { withBase } from "../../lib/paths.ts";
 const workbook = await loadWorkbook();
 const platforms = Object.entries(workbook.registries.platforms).sort((a, b) => a[1].label.localeCompare(b[1].label));
 ---
-<StarlightPage frontmatter={{ title: "Platforms" }}><p>Explore solved problems by source.</p><div class="card-grid">{platforms.map(([key, platform]) => <a class="card" href={withBase(`platforms/${key}`)}><h2>{platform.label}</h2><p>{workbook.problems.filter((problem) => problem.source === key).length} solved problems</p><span>Explore</span></a>)}</div></StarlightPage>
+<StarlightPage frontmatter={{ title: "Platforms", tableOfContents: false }}>
+  <div class="card-grid discovery-grid">
+    {platforms.map(([key, platform]) => (
+      <a class="card" href={withBase(`platforms/${key}`)}>
+        <p class="card-metric">{workbook.problems.filter((problem) => problem.source === key).length} solved</p>
+        <h2>{platform.label}</h2>
+        <span class="card-link-text">Explore</span>
+      </a>
+    ))}
+  </div>
+</StarlightPage>

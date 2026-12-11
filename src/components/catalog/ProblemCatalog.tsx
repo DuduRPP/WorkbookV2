@@ -26,7 +26,7 @@ export default function ProblemCatalog({
           value={filters.source}
           onChange={(e) => setFilters({ ...filters, source: e.target.value })}
         >
-          <option value="">Platform</option>
+          <option value="">All platforms</option>
           {sources.map(([key, label]) => (
             <option key={key} value={key}>
               {label}
@@ -42,7 +42,7 @@ export default function ProblemCatalog({
             setFilters({ ...filters, difficulty: e.target.value })
           }
         >
-          <option value="">Difficulty</option>
+          <option value="">All difficulties</option>
           {["easy", "medium", "hard"].map((key) => (
             <option key={key} value={key}>
               {key}
@@ -56,7 +56,7 @@ export default function ProblemCatalog({
           value={filters.topic}
           onChange={(e) => setFilters({ ...filters, topic: e.target.value })}
         >
-          <option value="">Topic</option>
+          <option value="">All topics</option>
           {topicKeys.map((key) => (
             <option key={key} value={key}>
               {topics[key]?.label ?? key}
@@ -71,11 +71,17 @@ export default function ProblemCatalog({
   );
   return (
     <div className="catalog">
+      <p className="catalog-count" aria-live="polite">
+        {filtered.length} of {rows.length} problems
+      </p>
       {showFilters && rows.length > 0 && (
         <div className="filters">
           <label>
             <span className="sr-only">Search problems</span>
             <input
+              type="search"
+              name="query"
+              autoComplete="off"
               value={filters.query}
               onChange={(e) =>
                 setFilters({ ...filters, query: e.target.value })
@@ -90,9 +96,6 @@ export default function ProblemCatalog({
           </details>
         </div>
       )}
-      <p aria-live="polite">
-        {filtered.length} of {rows.length} problems
-      </p>
       {rows.length === 0 ? (
         <div className="empty">
           <h2>No problems yet</h2>
@@ -134,8 +137,15 @@ export default function ProblemCatalog({
                       {row.difficulty}
                     </span>
                   </td>
-                  <td>{row.solutions}</td>
-                  <td>{row.solvedAt}</td>
+                  <td>
+                    {row.solutions}
+                    <span className="catalog-mobile-only">
+                      {row.solutions === 1 ? " solution" : " solutions"}
+                    </span>
+                  </td>
+                  <td>
+                    <time dateTime={row.solvedAt}>{row.solvedAt}</time>
+                  </td>
                 </tr>
               ))}
             </tbody>

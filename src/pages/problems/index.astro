@@ -5,4 +5,4 @@ import { loadWorkbook } from "../../lib/content/index.ts";
 import { catalogRows } from "../../lib/catalog.ts";
 const workbook = await loadWorkbook();
 ---
-<StarlightPage frontmatter={{ title: "Problems" }}><ProblemCatalog client:load rows={catalogRows(workbook)} topics={workbook.registries.topics} /></StarlightPage>
+<StarlightPage frontmatter={{ title: "Problems", tableOfContents: false }}><ProblemCatalog client:load rows={catalogRows(workbook)} topics={workbook.registries.topics} /></StarlightPage>

@@ -2,13 +2,13 @@
 
 A static, single-author record of solved programming problems and progress. Content lives in Git; the site builds with Astro, Starlight and MDX, with React islands for interactive views.
 
-![Dashboard with fixture progress data in dark mode](docs/screenshots/dashboard-dark.png)
+![Night Shift training log with fixture progress data in dark mode](docs/screenshots/dashboard-dark.png)
 
 [View the mobile catalog](docs/screenshots/catalog-mobile.png).
 
 - Browse problems by platform, difficulty and topic, and read solutions with keyboard-accessible tabs.
 - Organize solved problems into ordered lists and follow backlinks from each problem.
-- Review XP, streaks, cumulative solves and platform totals. Charts include data tables.
+- Review XP, streaks, cumulative solves and platform totals in the training log. Chart data tables work without JavaScript.
 - Content is authored manually. There are no accounts, imports, unsolved tracking or code execution.
 
 ## Get started

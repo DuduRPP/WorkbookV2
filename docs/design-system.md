@@ -1,51 +1,38 @@
-# UI/UX design guide
+﻿# Workbook design guide
 
-Status: proposed, pending approval with the slice 2 and 3 Paper designs. Revision 2 (draft). Requirements: [issue #1](https://github.com/DuduRPP/WorkbookV2/issues/1) D1 and D3. Paper file: [WorkbookV2](https://app.paper.design/file/01M98QFKC8PCJRQZEJ6E79JK79).
+Night Shift revision 1 was approved in the feature chat with the plans at `e993fbe`. The [Paper designs](https://app.paper.design/file/01M98QFKC8PCJRQZEJ6E79JK79/Pa2) cover desktop and mobile in both themes. See the [design brief](features/night-shift/architecture.md) and [verification plan](features/night-shift/test-spec.md) for screen-specific decisions.
 
-## Visual direction and references
+## References
 
-Mood: **Shibuya after rain**. A Tokyo Night-inspired indigo ground with blue and violet as the anchor accents, and cyan, mint, amber and pink as restrained sign-glow colors. XP and difficulty provide playful highlights while tables stay quiet and dense. Dark is the hero theme; the light variant draws on Tokyo Night Day.
+| Reference under `inspirations/` | Design decision |
+| --- | --- |
+| `vibes/360_F_303254286_X3tXqqmRHAJnrdYfala1YLvuWkunvgII.jpg` | Dark indigo panels with cyan and pink accents from the neon reflections. |
+| `vibes/images.jfif` | Bold XP numerals and a high-contrast browse action. |
+| `ai-references/minimal-bookmark-list.webp` | Compact catalog rows with quiet source IDs and aligned metadata. |
+| `ai-references/nuxt-code-reference.webp` | Code panels keep the filename and copy control together. |
+| `ai-references/localcan-docs.webp` | A constrained reading column and consistent sidebar navigation. |
 
-Local references (read-only, in the main checkout at `C:\dev\WorkbookV2\inspirations\`):
+## Tokens
 
-| Trait | Reference | Applied to |
+The [stylesheet](../src/styles/global.css) defines the Workbook colors and maps them to Starlight. The theme selector supports light, dark, and system. Headings and XP figures use self-hosted Chakra Petch 700. Geist is the reading face. Geist Mono is for code, IDs, and compact numeric labels.
+
+| Token | Dark | Light |
 | --- | --- | --- |
-| Mood: night streets, illuminated signs and reflections | `vibes/360_F_303254286_X3tXqqmRHAJnrdYfala1YLvuWkunvgII.jpg` (neon street) and `vibes/istockphoto-904453184-612x612.jpg` (tower at dusk) | Night-city atmosphere; the Tokyo Night palette is the user-selected color direction |
-| Playful bold sign blocks: saturated color panels, big type | `vibes/images.jfif` (Dotonbori signs) | XP card, badge and stat-tile boldness, sticker shadow |
-| Warm lantern glow, sakura pink on dark | `vibes/images (1).jfif` (izakaya lanterns) | Amber Medium badge, pink Hard badge, streak flame accent |
-| Typography: tight heavy display over light muted labels | `ai-references/minimal-bookmark-list.webp` | Page headings, XP number, catalog hierarchy |
-| Dense scannable rows: title with quiet source ID, right-aligned date | `ai-references/minimal-bookmark-list.webp` | Catalog table and mobile rows |
-| Code surface: filename strip above syntax-highlighted block, copy control | `ai-references/nuxt-code-reference.webp` | Solution tabs and code panels |
-| Current-page marker, constrained reading column, quiet inline code | `ai-references/localcan-docs.webp`, `nuxt-code-reference.webp` | Problem explanation, sidebar |
-| Metrics first, then trend chart, then table | shadcn dashboard example (linked in `ai-references/README.md`) | Dashboard order |
-| Compact filter row above results | LeetCode problemset (linked in `ai-references/README.md`) | Catalog filters |
+| Canvas | `#0D0D16` | `#F4F2FA` |
+| Panel | `#19182A` | `#FFFFFF` |
+| Border | `#393354` | `#CEC5E2` |
+| Control border | `#8B7FA9` | `#867899` |
+| Text | `#F4F0FF` | `#201833` |
+| Muted text | `#B8B2CE` | `#57506D` |
+| XP and Easy | `#70F4F3` | `#006770` |
+| Links and focus | `#AC96FF` | `#5530AA` |
+| Streak and Hard | `#FF88BC` | `#9B275C` |
+| Medium | `#FFCF88` | `#795200` |
 
-## Foundations
+## Components
 
-| Element | Choice | Source |
-| --- | --- | --- |
-| Typography | Geist Variable (already installed via `@fontsource-variable/geist`) for UI and display. Geist Mono for code and IDs (add `@fontsource-variable/geist-mono`). Display 48/52 weight 800 tracking -0.03em. H1 32/36 800. H2 20/28 700. Body 16/26 400. Table and meta 14/20, tabular numerals. Caption 12/16 500, never below 12. | Paper tokens `--font-sans`, `--font-mono`. Proposed for `src/styles/global.css`. |
-| Color, light | bg `#E1E2E7`, surface `#F0F1F5`, border `#B4B9CB`, text `#343B58`, muted `#4C5575`, primary `#34548A` (tint `#CBD7EE`), secondary `#0F6682`. Easy `#12A06B` on `#DDF5EB`, Medium `#B7791F` on `#FBEFD6`, Hard `#D6246E` on `#FCE3EE`. | Paper tokens `--color-*` |
-| Color, dark | bg `#1A1B26`, surface `#24283B`, border `#414868`, text `#C0CAF5`, muted `#A9B1D6`, primary `#7AA2F7`, secondary `#7DCFFF`. Easy `#9ECE6A`, Medium `#E0AF68`, Hard `#F7768E`, each on a 16 percent tint of itself. | Paper tokens `--color-dark-*` |
-| Theme | Light, dark, system, from Starlight's switcher. Map to Starlight variables (`--sl-color-*`) in `global.css`. | Starlight docs |
-| Spacing and layout | 4px base: 4, 8, 12, 16, 24, 32, 48. Content max 1120px for catalog and dashboard, 720px reading column. Starlight sidebar stays at its default width. Breakpoints: 390 mobile, 768, 1280. | Paper tokens `--spacing-*` |
-| Shape and depth | Radius 6 (badges, inputs), 12 (cards), 20 (hero XP card). 1px borders. One offset sticker shadow `0 3px 0` in the primary color on the XP card and the primary button only. No blur shadows. | Paper tokens `--radius-*` |
-| Icons and imagery | Lucide (installed). 16px in rows, 20px in cards. No photos. Optional single decorative city-line SVG behind the dashboard hero. | `lucide-react` |
-
-## Components and interactions
-
-- **Difficulty badge.** Pill, 12px weight 600 uppercase tracking 0.04em, tint background, solid text color, small dot. Never color alone: the label always shows.
-- **XP bar.** 12px tall, radius full, border 1px, blue fill with a segmented tick every 10 XP. Label "Level N" and "X XP to level N+1" in text, and `role="progressbar"` with values.
-- **Catalog row.** Title (500) with Geist Mono source ID in muted, platform, difficulty badge, solved date right-aligned and tabular, solution count. Row hover surface tint, full row link, visible focus ring 2px secondary.
-- **Filters.** Search input with `/` hint and three selects in one row, live result count, clear button. Distinct zero-match and empty-catalog messages. On mobile, filters stack in a collapsible row and rows become two-line items.
-- **Solution tabs.** Tab list with roving focus, filename strip, copy button, code surface using Starlight's Expressive Code themed to this palette. No-JS fallback: all panels stacked with language labels.
-- **Cards.** Platform and list cards with a count in display weight and a colored left rule per platform.
-- **Charts.** Line and horizontal bars in secondary and primary. Always paired with an expandable data table.
-- **Motion.** Fill and count-up on first view, 400ms ease-out. `prefers-reduced-motion` removes it.
-- **States.** Empty, zero-match, no-JS, focus, hover, selected, disabled are covered in the slice test specs.
-
-Screen-specific decisions live in each slice architecture.
-
-## Design pass and verification
-
-UI/UX Pro Max suggested a dense, dark coding dashboard with visible focus and reduced motion. Its sales-oriented layout and rejection of light mode do not fit the requirements; retain the catalog and dashboard layouts and both themes. Frontend direction: use the bookmark reference for dense rows, the code reference for solution panels, and night-street references for atmosphere. Verify contrast for each actual foreground/background pair in both themes before approval. The Paper file contains desktop and mobile light and dark layouts for dashboard, catalog, problem detail, and platform/list cards, plus catalog empty and no-match states. The desktop and mobile layouts were visually inspected; verify actual contrast and interaction states again in the implementation.
+- The training log puts XP and the streak above the charts. The native progress element has ten visible segments and a text label for the XP remaining. The Magic UI grid is decorative SVG rendered at build time.
+- Each chart has a data disclosure that works without JavaScript. The platform bars give the count alongside each label. Recent solves use full-width rows.
+- The catalog keeps the live count above search. Desktop shows a filter row and comparison table. Mobile keeps search visible and puts the other filters in a native disclosure.
+- Problem pages put the approach and solutions in separate panels. The Starlight code block includes the file name and copy control. Long lines wrap to fit the viewport, and the copy control preserves the original code. Without JavaScript, every solution panel remains readable.
+- Platforms and lists share the same card borders, type, and count treatment. Focus uses a visible outline in both themes. The XP grid and charts have no activation animation.
