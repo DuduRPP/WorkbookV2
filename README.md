@@ -1,10 +1,16 @@
-﻿# Workbook V2
+<p align="center">
+  <img src="public/favicon.svg" width="72" height="72" alt="">
+</p>
+<h1 align="center">Workbook V2</h1>
+<p align="center">A Git-authored training log for solved coding problems.</p>
 
-A static, single-author record of solved programming problems and progress. Content lives in Git; the site builds with Astro, Starlight and MDX, with React islands for interactive views.
+[![WorkbookV2 CI](https://github.com/DuduRPP/WorkbookV2/actions/workflows/ci.yml/badge.svg)](https://github.com/DuduRPP/WorkbookV2/actions/workflows/ci.yml)
 
 ![Night Shift training log with fixture progress data in dark mode](docs/screenshots/dashboard-dark.png)
 
-[View the mobile catalog](docs/screenshots/catalog-mobile.png).
+[Mobile catalog](docs/screenshots/catalog-mobile.png) · [Light and dark screenshots](docs/screenshots/review) · [Paper design system](https://app.paper.design/file/01M98QFKC8PCJRQZEJ6E79JK79/Pa3)
+
+Astro and Starlight build the site from Git-authored content. React handles catalog filters, solution tabs, and interactive charts.
 
 - Browse problems by platform, difficulty and topic, and read solutions with keyboard-accessible tabs.
 - Organize solved problems into ordered lists and follow backlinks from each problem.
