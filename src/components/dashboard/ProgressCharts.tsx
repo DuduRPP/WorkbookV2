@@ -1,12 +1,20 @@
+import { useId } from "react";
 import {
-  Line,
-  LineChart,
+  Area,
+  AreaChart,
+  CartesianGrid,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 import type { Progress } from "../../lib/progress.ts";
+
+const shortDate = new Intl.DateTimeFormat("en", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
 
 export default function ProgressCharts({
   history,
@@ -15,6 +23,12 @@ export default function ProgressCharts({
 }: Pick<Progress, "history" | "platformTotals"> & {
   platformLabels: Record<string, string>;
 }) {
+  const fillId = useId();
+  const plot = history.map((point) => ({ ...point, time: Date.parse(point.date) }));
+  const ticks = plot.filter((_, index) => {
+    const last = plot.length - 1;
+    return index === last || index % Math.max(1, Math.ceil(last / 3)) === 0;
+  }).map(({ time }) => time);
   const maxPlatformSolves = platformTotals.reduce(
     (max, point) => Math.max(max, point.solved),
     1,
@@ -30,26 +44,54 @@ export default function ProgressCharts({
             role="img"
             aria-label="Cumulative solves line chart"
           >
-            <ResponsiveContainer width="100%" height={128}>
-              <LineChart data={history}>
-                <XAxis dataKey="date" hide />
-                <YAxis hide allowDecimals={false} />
+            <ResponsiveContainer width="100%" height={180}>
+              <AreaChart data={plot} margin={{ top: 12, right: 12, bottom: 0, left: 0 }}>
+                <defs>
+                  <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--wb-accent)" stopOpacity={0.30} />
+                    <stop offset="100%" stopColor="var(--wb-accent)" stopOpacity={0.02} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid vertical={false} stroke="var(--wb-border)" strokeDasharray="3 4" />
+                <XAxis
+                  dataKey="time"
+                  type="number"
+                  domain={["dataMin", "dataMax"]}
+                  ticks={ticks}
+                  tickFormatter={(value: number) => shortDate.format(value)}
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fill: "var(--wb-muted)", fontSize: 12 }}
+                  minTickGap={14}
+                />
+                <YAxis
+                  allowDecimals={false}
+                  domain={[0, "dataMax"]}
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fill: "var(--wb-muted)", fontSize: 12 }}
+                  width={36}
+                />
                 <Tooltip
+                  labelFormatter={(value) => typeof value === "number"
+                    ? new Date(value).toISOString().slice(0, 10)
+                    : value}
                   contentStyle={{
                     background: "var(--wb-surface)",
                     borderColor: "var(--wb-outline)",
                   }}
                 />
-                <Line
-                  type="linear"
+                <Area
+                  type="stepAfter"
                   dataKey="solved"
                   name="Solved"
                   stroke="var(--wb-accent)"
                   strokeWidth={2}
+                  fill={`url(#${fillId})`}
                   dot={history.length === 1}
                   isAnimationActive={false}
                 />
-              </LineChart>
+              </AreaChart>
             </ResponsiveContainer>
           </div>
         ) : (

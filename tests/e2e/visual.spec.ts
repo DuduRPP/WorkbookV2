@@ -35,9 +35,11 @@ for (const theme of ["light", "dark"] as const) {
 
       await page.goto("/WorkbookV2/");
       await expect(page.getByText("20 XP total")).toBeVisible();
-      await expect(
-        page.getByRole("img", { name: "Cumulative solves line chart" }).locator("svg").first(),
-      ).toBeVisible();
+      const chart = page.getByRole("img", { name: "Cumulative solves line chart" });
+      await expect(chart.locator("svg").first()).toBeVisible();
+      await expect(chart.getByText("Jul 13", { exact: true })).toBeVisible();
+      await expect(chart.getByText("Jul 14", { exact: true })).toBeVisible();
+      await expect(page.locator(".streak-globe")).toHaveAttribute("aria-hidden", "true");
       const grid = page.locator(".xp-grid-pattern");
       await expect(grid).toHaveAttribute("aria-hidden", "true");
       await expect(grid).toHaveCSS("pointer-events", "none");

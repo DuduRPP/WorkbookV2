@@ -48,7 +48,7 @@ The [Workbook icon](../public/favicon.svg) uses the dark panel, XP, accent, and 
 | Component | Appearance and behavior |
 | --- | --- |
 | Training log | XP and streak cards sit above the charts. The XP card includes the remaining XP and a 44 px browse action. |
-| Charts and recent solves | A violet cumulative line and alternating cyan and violet platform bars. Each chart has a native data disclosure. Recent solves use full-width rows. |
+| Charts and recent solves | A violet stepped area chart shows cumulative solves with calendar spacing and a zero baseline. Platform bars alternate cyan and violet. Each chart has a native data disclosure. Recent solves use full-width rows. |
 | Catalog | A live count, search, and one desktop filter row. Mobile shows search and a native filter disclosure. Results stack into cards with difficulty labels and dates. |
 | Difficulty badges | 12 px bold labels, a 5 px radius, and a semantic color with a subtle fill. Labels stay visible in both themes. |
 | Solutions | Approach and code sit in separate panels. The solution panel has keyboard-accessible tabs, a filename, and copy. Long lines wrap visually. With JavaScript disabled, all solutions stay readable. |
@@ -58,4 +58,5 @@ The [Workbook icon](../public/favicon.svg) uses the dark panel, XP, accent, and 
 
 - The native XP meter uses ten 10 px-high segments, separated by 4 px gaps.
 - [Magic UI Grid Pattern](../src/components/ui/grid-pattern.tsx) uses 16 px cells, 42% opacity, and a diagonal fade. Its SVG is rendered at build time and hidden from assistive technology.
+- The [Magic UI Globe](../src/components/ui/globe.tsx) appears as a static illustration in the streak card on browsers with WebGL support. It has no data markers or controls.
 - The focus ring uses the accent color with a 2 px outline and a 2 px offset. The XP grid and chart marks are static. The app respects reduced-motion preferences.
