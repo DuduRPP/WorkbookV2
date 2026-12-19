@@ -178,6 +178,7 @@ test("dashboard chart data remains available without JavaScript", async ({
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4322/WorkbookV2/");
+  await expect(page.locator("img.streak-globe")).toHaveJSProperty("naturalWidth", 256);
   await page.getByText("Solves over time data").click();
   await expect(
     page.getByText("Solves over time data").locator(".."),

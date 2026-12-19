@@ -58,5 +58,5 @@ The [Workbook icon](../public/favicon.svg) uses the dark panel, XP, accent, and 
 
 - The native XP meter uses ten 10 px-high segments, separated by 4 px gaps.
 - [Magic UI Grid Pattern](../src/components/ui/grid-pattern.tsx) uses 16 px cells, 42% opacity, and a diagonal fade. Its SVG is rendered at build time and hidden from assistive technology.
-- The [Magic UI Globe](../src/components/ui/globe.tsx) appears as a static illustration in the streak card on browsers with WebGL support. It has no data markers or controls.
+- The streak card uses a pre-rendered [Magic UI Globe](https://magicui.design/docs/components/globe) illustration with COBE’s map. The [PNG](../src/assets/streak-globe.png) displays without JavaScript or WebGL.
 - The focus ring uses the accent color with a 2 px outline and a 2 px offset. The XP grid and chart marks are static. The app respects reduced-motion preferences.

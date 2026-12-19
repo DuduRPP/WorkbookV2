@@ -39,7 +39,9 @@ for (const theme of ["light", "dark"] as const) {
       await expect(chart.locator("svg").first()).toBeVisible();
       await expect(chart.getByText("Jul 13", { exact: true })).toBeVisible();
       await expect(chart.getByText("Jul 14", { exact: true })).toBeVisible();
-      await expect(page.locator(".streak-globe")).toHaveAttribute("aria-hidden", "true");
+      const globe = page.locator("img.streak-globe");
+      await expect(globe).toHaveAttribute("alt", "");
+      await expect(globe).toHaveJSProperty("naturalWidth", 256);
       const grid = page.locator(".xp-grid-pattern");
       await expect(grid).toHaveAttribute("aria-hidden", "true");
       await expect(grid).toHaveCSS("pointer-events", "none");

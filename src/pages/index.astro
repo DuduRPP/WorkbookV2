@@ -3,7 +3,7 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import ProgressCharts from "../components/dashboard/ProgressCharts.tsx";
 import CurrentStreak from "../components/dashboard/CurrentStreak.tsx";
 import { GridPattern } from "../components/ui/grid-pattern.tsx";
-import { Globe } from "../components/ui/globe.tsx";
+import streakGlobe from "../assets/streak-globe.png";
 import { loadWorkbook } from "../lib/content/index.ts";
 import { computeProgress } from "../lib/progress.ts";
 import { withBase } from "../lib/paths.ts";
@@ -29,7 +29,13 @@ const recents = [...workbook.problems].sort((a, b) => b.solvedAt.localeCompare(a
         <a class="xp-action" href={withBase("problems")}>Browse problems</a>
       </section>
       <section class="card streak-card" aria-labelledby="streak-label">
-        <Globe client:visible />
+        <img
+          src={streakGlobe.src}
+          width={streakGlobe.width}
+          height={streakGlobe.height}
+          alt=""
+          class="streak-globe"
+        />
         <h2 id="streak-label" class="metric-label">Current streak</h2>
         <strong class="streak-value"><CurrentStreak client:load problems={workbook.problems.map(({ id, source, solvedAt }) => ({ id, source, solvedAt }))} initial={progress.currentStreak} /></strong>
         <p class="metric-note">Longest streak: {progress.longestStreak} days</p>
