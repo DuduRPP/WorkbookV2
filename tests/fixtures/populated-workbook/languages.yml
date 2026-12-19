@@ -1,0 +1,39 @@
+typescript:
+  label: TypeScript
+  extension: ts
+  highlighter: typescript
+
+javascript:
+  label: JavaScript
+  extension: js
+  highlighter: javascript
+
+python:
+  label: Python
+  extension: py
+  highlighter: python
+
+java:
+  label: Java
+  extension: java
+  highlighter: java
+
+cpp:
+  label: C++
+  extension: cpp
+  highlighter: cpp
+
+csharp:
+  label: C#
+  extension: cs
+  highlighter: csharp
+
+go:
+  label: Go
+  extension: go
+  highlighter: go
+
+rust:
+  label: Rust
+  extension: rs
+  highlighter: rust

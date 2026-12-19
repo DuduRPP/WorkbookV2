@@ -1,0 +1,18 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { loadWorkbook } from "../../lib/content/index.ts";
+import { withBase } from "../../lib/paths.ts";
+const workbook = await loadWorkbook();
+const platforms = Object.entries(workbook.registries.platforms).sort((a, b) => a[1].label.localeCompare(b[1].label));
+---
+<StarlightPage frontmatter={{ title: "Platforms", tableOfContents: false }}>
+  <div class="card-grid discovery-grid">
+    {platforms.map(([key, platform]) => (
+      <a class="card" href={withBase(`platforms/${key}`)}>
+        <p class="card-metric">{workbook.problems.filter((problem) => problem.source === key).length} solved</p>
+        <h2>{platform.label}</h2>
+        <span class="card-link-text">Explore</span>
+      </a>
+    ))}
+  </div>
+</StarlightPage>

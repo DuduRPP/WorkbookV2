@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Workbook</title>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#19182A" stroke="#AC96FF" stroke-width="4"/>
+  <path d="M13 19h11l8 5 8-5h11v24H40l-8 5-8-5H13V19Z" fill="none" stroke="#70F4F3" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M32 24v24" stroke="#70F4F3" stroke-width="4"/>
+  <path d="M40 29h5v5h-5z" fill="#FF88BC"/>
+</svg>

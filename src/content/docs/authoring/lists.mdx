@@ -1,0 +1,13 @@
+---
+title: Add a curated list
+---
+
+Create `lists/<slug>.yml`. A manifest has a title and at least one titled section. Each section has a `problems` array of existing IDs, in display order; an empty array is allowed. Membership and backlinks come from the manifest.
+
+```yaml
+title: Practice Set
+sections:
+  - title: Foundations
+    problems:
+      - leetcode/two-sum
+```

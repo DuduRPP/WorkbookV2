@@ -1,0 +1,26 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { loadWorkbook } from "../../lib/content/index.ts";
+import { withBase } from "../../lib/paths.ts";
+const workbook = await loadWorkbook();
+---
+<StarlightPage frontmatter={{ title: "Lists", tableOfContents: false }}>
+  {workbook.lists.length === 0 ? (
+    <div class="empty">
+      <h2>No lists yet</h2>
+      <p>Add a list manifest to publish a collection.</p>
+      <a href={withBase("authoring/lists")}>Read the authoring guide</a>
+    </div>
+  ) : (
+    <div class="card-grid discovery-grid">
+      {workbook.lists.map((list) => (
+        <a class="card" href={withBase(`lists/${list.slug}`)}>
+          <h2>{list.title}</h2>
+          <p class="card-metric">
+            {list.sections.reduce((n, section) => n + section.problems.length, 0)} problems / {list.sections.length} sections
+          </p>
+        </a>
+      ))}
+    </div>
+  )}
+</StarlightPage>

@@ -1,0 +1,34 @@
+---
+import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
+import { withBase } from "../lib/paths.ts";
+const navigation = [
+  { label: "Home", href: withBase("") },
+  { label: "Problems", href: withBase("problems") },
+  { label: "Platforms", href: withBase("platforms") },
+  { label: "Lists", href: withBase("lists") },
+];
+---
+<div class="workbook-header">
+  <SiteTitle />
+  <nav class="workbook-nav" aria-label="Workbook">
+    {navigation.map(({ href, label }) => (
+      <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a>
+    ))}
+  </nav>
+  <div class="workbook-header-search"><Search /></div>
+  <div class="workbook-header-tools"><SocialIcons /><ThemeSelect /><LanguageSelect /></div>
+  <details class="workbook-mobile-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Mobile workbook">
+      {navigation.map(({ href, label }) => (
+        <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a>
+      ))}
+      <a href={withBase("authoring/overview")}>Authoring</a>
+      <ThemeSelect />
+    </nav>
+  </details>
+</div>

@@ -1,0 +1,7 @@
+---
+title: Authoring overview
+---
+
+Workbook stores content at the repository root. `platforms.yml`, `languages.yml` and `topics.yml` are registries. A solved problem lives in `problems/<source>/<slug>/`; its stable ID is `<source>/<slug>`. Directories beginning with `_` are ignored. Curated manifests live in `lists/`.
+
+The default content root is the repository root. Set `WORKBOOK_CONTENT_ROOT` to a complete alternate root to build a fixture; `npm run build:fixture` uses `tests/fixtures/populated-workbook/` and writes to `dist-fixture/`.

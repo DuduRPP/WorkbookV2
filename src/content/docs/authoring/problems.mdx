@@ -1,0 +1,7 @@
+---
+title: Add a problem and solution
+---
+
+Copy `problems/_template/` to `problems/<source>/<slug>/`. Edit `problem.md` with a title, registered source, quoted string sourceId, original URL, at least one registered topic and an ISO `solvedAt` date. Label platforms use `difficulty: easy`, `medium`, or `hard`; rating platforms use a positive integer `rating` instead. Keep optional explanation Markdown below the frontmatter. Do not change `solvedAt` when adding another solution.
+
+Add at least one solution beside `problem.md` as `<language>-<ordinal>.<extension>`, for example `python-1.py` or `typescript-2.ts`. The language and extension must match `languages.yml`; ordinals are positive integers without leading zeroes. Every other regular file in the problem directory is treated as a solution.

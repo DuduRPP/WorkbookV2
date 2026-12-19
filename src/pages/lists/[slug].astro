@@ -1,0 +1,12 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { loadWorkbook } from "../../lib/content/index.ts";
+import { withBase } from "../../lib/paths.ts";
+export async function getStaticPaths() {
+  const workbook = await loadWorkbook();
+  return workbook.lists.map((list) => ({ params: { slug: list.slug }, props: { list, workbook } }));
+}
+const { list, workbook } = Astro.props;
+const byId = new Map(workbook.problems.map((problem) => [problem.id, problem]));
+---
+<StarlightPage frontmatter={{ title: list.title, tableOfContents: false }}><p>{list.sections.reduce((n, section) => n + section.problems.length, 0)} problems &middot; {list.sections.length} sections</p>{list.sections.map((section) => <section><h2>{section.title} <small>({section.problems.length})</small></h2><div class="card-grid">{section.problems.map((id) => { const problem = byId.get(id); return problem && <a class="card" href={withBase(`problems/${id}`)}><span class={`badge ${problem.difficulty}`}>{problem.difficulty}</span><h3>{problem.title}</h3><p>{workbook.registries.platforms[problem.source]?.label} / {problem.sourceId}</p><small>{problem.topics.map((key) => workbook.registries.topics[key]?.label ?? key).join(" / ")} &middot; {problem.solvedAt} &middot; {problem.solutions.length} solutions</small></a>; })}</div></section>)}</StarlightPage>

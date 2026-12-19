@@ -1,0 +1,6 @@
+title: Practice Set
+sections:
+  - title: Foundations
+    problems:
+      - leetcode/two-sum
+      - codeforces/watermelon
